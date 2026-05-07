@@ -1,4 +1,8 @@
-const API_URL = 'http://localhost:5000/api';
+const API_URL = (function () {
+  const localhost = ['localhost', '127.0.0.1'];
+  const hostname = window.location.hostname;
+  return localhost.includes(hostname) ? 'http://localhost:5000/api' : '/api';
+})();
 
 // Helper function to make API requests
 async function request(endpoint, options = {}) {

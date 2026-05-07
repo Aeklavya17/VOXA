@@ -17,6 +17,7 @@ const generateToken = (id) => {
 // @access  Public
 router.post('/register', async (req, res) => {
   try {
+    console.log('Register request received:', req.body);
     const { name, handle, email, password } = req.body;
 
     // Check if user exists
@@ -74,6 +75,7 @@ router.post('/register', async (req, res) => {
 // @access  Public
 router.post('/login', async (req, res) => {
   try {
+    console.log('Login request received:', req.body);
     const { email, password } = req.body;
 
     // Check for user
